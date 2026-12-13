@@ -25,6 +25,25 @@ bun run dev
 
 Endpoint `GET /health` tersedia untuk memeriksa bahwa server berjalan.
 
+## Registrasi Pengguna
+
+`POST /api/users` menerima `name`, `email`, dan `password`. Kata sandi di-hash
+menggunakan bcrypt sebelum disimpan.
+
+```json
+{
+  "name": "Eko",
+  "email": "eko@locahost",
+  "password": "rahasia"
+}
+```
+
+Jika berhasil, endpoint mengembalikan status `201` dengan
+`{"data":"Oke"}`. Email yang sudah digunakan menghasilkan status `409`
+dengan `{"error":"Email sudah terdaftar"}`. Request tidak valid menghasilkan
+status `400`; kegagalan internal tidak mengungkap detail database pada
+response. Karena batas bcrypt, kata sandi dibatasi hingga 72 byte.
+
 ## Database
 
 Schema Drizzle berada di `src/db/schema.ts`; file migrasi dihasilkan ke folder
